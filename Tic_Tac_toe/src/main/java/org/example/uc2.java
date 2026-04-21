@@ -1,31 +1,33 @@
-import java.util.Random;
+public class TicTacToe_uc2 {
 
-public class  TicTacToe_uc2{
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
 
     public static void main(String[] args) {
-        String player1 = "Player 1";
-        String player2 = "Player 2";
-        char symbol1, symbol2;
-        Random rand = new Random();
-        int toss = rand.nextInt(2);
+        tossAndAssignSymbols();
+        displayTossResult();
+    }
 
-        String currentPlayer;
+    static void tossAndAssignSymbols() {
+        Random random = new Random();
+        int toss = random.nextInt(2); // 0 or 1
 
         if (toss == 0) {
-            currentPlayer = player1;
-            symbol1 = 'X';
-            symbol2 = 'O';
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
         } else {
-            currentPlayer = player2;
-            symbol1 = 'X';
-            symbol2 = 'O';
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
         }
-        System.out.println("=== Toss Result ===");
-        System.out.println("Toss Value: " + toss);
+    }
 
-        System.out.println(player1 + " Symbol: " + symbol1);
-        System.out.println(player2 + " Symbol: " + symbol2);
-
-        System.out.println("First Turn: " + currentPlayer);
+    static void displayTossResult() {
+        if (isHumanTurn)
+            System.out.println("Human won the toss and plays first.");
+        else
+            System.out.println("Computer won the toss and plays first.");
     }
 }
